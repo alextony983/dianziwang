@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>点子王 - 每个灵感都值得被看见</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 导航栏 -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <span class="logo-icon">💡</span>
+        <span class="logo-text">点子王</span>
+      </a>
+      <nav class="nav">
+        <a href="#submit" class="nav-link nav-cta">提交创意</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主视觉 -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">每个灵感<span class="highlight">都值得被看见</span></h1>
+      <p class="hero-desc">分享你的奇思妙想，让全世界的眼光帮你判断——它会不会是下一个改变世界的点子？</p>
+    </div>
+  </section>
+
+  <!-- 行业分类网格 -->
+  <section class="category-grid-section">
+    <div class="container">
+      <h2 class="category-grid-title">📂 选择行业，探索创意</h2>
+      <div class="category-grid" id="categoryGrid">
+        <button class="cat-card active" data-cat="all">
+          <span class="cat-card-icon">🔥</span>
+          <span class="cat-card-label">全部</span>
+        </button>
+        <button class="cat-card" data-cat="hotel">
+          <span class="cat-card-icon">🏨</span>
+          <span class="cat-card-label">酒店民宿</span>
+        </button>
+        <button class="cat-card" data-cat="food">
+          <span class="cat-card-icon">🍽️</span>
+          <span class="cat-card-label">餐饮美食</span>
+        </button>
+        <button class="cat-card" data-cat="beauty">
+          <span class="cat-card-icon">💇</span>
+          <span class="cat-card-label">美容美发</span>
+        </button>
+        <button class="cat-card" data-cat="fashion">
+          <span class="cat-card-icon">👗</span>
+          <span class="cat-card-label">服饰穿搭</span>
+        </button>
+        <button class="cat-card" data-cat="travel">
+          <span class="cat-card-icon">✈️</span>
+          <span class="cat-card-label">出行交通</span>
+        </button>
+        <button class="cat-card" data-cat="education">
+          <span class="cat-card-icon">📚</span>
+          <span class="cat-card-label">教育培训</span>
+        </button>
+        <button class="cat-card" data-cat="health">
+          <span class="cat-card-icon">🏥</span>
+          <span class="cat-card-label">医疗健康</span>
+        </button>
+        <button class="cat-card" data-cat="home">
+          <span class="cat-card-icon">🏠</span>
+          <span class="cat-card-label">家居生活</span>
+        </button>
+        <button class="cat-card" data-cat="sports">
+          <span class="cat-card-icon">🏃</span>
+          <span class="cat-card-label">运动健身</span>
+        </button>
+        <button class="cat-card" data-cat="pets">
+          <span class="cat-card-icon">🐾</span>
+          <span class="cat-card-label">宠物萌宠</span>
+        </button>
+        <button class="cat-card" data-cat="tech">
+          <span class="cat-card-icon">📱</span>
+          <span class="cat-card-label">科技数码</span>
+        </button>
+        <button class="cat-card" data-cat="entertainment">
+          <span class="cat-card-icon">🎮</span>
+          <span class="cat-card-label">娱乐休闲</span>
+        </button>
+        <button class="cat-card" data-cat="wedding">
+          <span class="cat-card-icon">💍</span>
+          <span class="cat-card-label">婚庆摄影</span>
+        </button>
+        <button class="cat-card" data-cat="finance">
+          <span class="cat-card-icon">💰</span>
+          <span class="cat-card-label">金融理财</span>
+        </button>
+        <button class="cat-card" data-cat="green">
+          <span class="cat-card-icon">🌍</span>
+          <span class="cat-card-label">其它</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 提交创意表单 -->
+  <section class="submit-section" id="submit">
+    <div class="container">
+      <div class="submit-card">
+        <h2 class="section-title">✨ 分享你的创意</h2>
+        <p class="section-desc">有什么想法？大胆说出来！</p>
+        <form id="ideaForm" class="idea-form">
+          <div class="form-group">
+            <select id="ideaCategory" class="cat-select" required>
+              <option value="">📂 选择行业分类…</option>
+              <option value="hotel">🏨 酒店民宿</option>
+              <option value="food">🍽️ 餐饮美食</option>
+              <option value="beauty">💇 美容美发</option>
+              <option value="fashion">👗 服饰穿搭</option>
+              <option value="travel">✈️ 出行交通</option>
+              <option value="education">📚 教育培训</option>
+              <option value="health">🏥 医疗健康</option>
+              <option value="home">🏠 家居生活</option>
+              <option value="sports">🏃 运动健身</option>
+              <option value="pets">🐾 宠物萌宠</option>
+              <option value="tech">📱 科技数码</option>
+              <option value="entertainment">🎮 娱乐休闲</option>
+              <option value="wedding">💍 婚庆摄影</option>
+              <option value="finance">💰 金融理财</option>
+              <option value="green">🌍 其它</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <input type="text" id="ideaTitle" placeholder="给你的创意起个名字…" maxlength="60" required>
+          </div>
+          <div class="form-group">
+            <textarea id="ideaDesc" rows="3" placeholder="详细描述一下你的创意吧…" maxlength="500" required></textarea>
+          </div>
+          <div class="form-footer">
+            <span class="char-count"><span id="charCount">0</span>/500</span>
+            <button type="submit" class="btn btn-primary">🚀 发布创意</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 搜索栏 -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="请输入昵称或关键词查找相关创意内容" autocomplete="off">
+        <button id="searchClear" class="search-clear" style="display:none">✕</button>
+        <button id="searchBtn" class="search-btn" title="搜索">🔍</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 筛选栏 -->
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-bar">
+        <h2 class="filter-title">🔥 创意广场 <span id="currentCatLabel" class="current-cat-label"></span></h2>
+        <div class="filter-btns">
+          <button class="filter-btn active" data-sort="newest">最新</button>
+          <button class="filter-btn" data-sort="hottest">最热</button>
+          <button class="filter-btn" data-sort="support">支持最多</button>
+        </div>
+      </div>
+      <div id="searchResultHint" class="search-result-hint" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- 创意列表 -->
+  <section class="ideas-section">
+    <div class="container">
+      <div id="ideasList" class="ideas-list">
+        <!-- JS 动态渲染 -->
+      </div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">🎨</div>
+        <h3>还没有创意呢</h3>
+        <p>成为第一个分享灵感的人吧！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>© 2026 点子王 — 人人都是创造者</p>
+  </footer>
+
+  <!-- 昵称注册弹窗 -->
+  <div class="modal-overlay" id="registerModal">
+    <div class="modal-box">
+      <h3 class="modal-title">👋 欢迎来到点子王</h3>
+      <p class="modal-desc">发布创意前，请先给自己取个昵称吧</p>
+      <input type="text" id="nicknameInput" class="modal-input" placeholder="请输入你的昵称…" maxlength="20" autocomplete="off">
+      <p class="modal-hint">⚠️ 请牢记你的昵称！以后可通过昵称搜索自己提交过的所有创意方案，随时查看投票支持情况，以此判断你的创意是否可行。</p>
+      <button id="registerConfirm" class="btn btn-primary modal-btn">确认并发布</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

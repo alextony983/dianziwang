@@ -1,0 +1,236 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - 亿点创意</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f1f5f9; color: #1e293b; line-height: 1.6;
+    }
+    .header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .header h1 { font-size: 18px; color: #6366f1; }
+    .header .logout-btn { background: none; border: 1px solid #e2e8f0; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .header .logout-btn:hover { background: #fee2e2; border-color: #fca5a5; color: #ef4444; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+
+    /* 登录页 */
+    .login-box { max-width: 380px; margin: 100px auto; background: #fff; border-radius: 12px; padding: 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); text-align: center; }
+    .login-box h2 { font-size: 22px; margin-bottom: 8px; }
+    .login-box p { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+    .login-box input { width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 15px; margin-bottom: 12px; font-family: inherit; }
+    .login-box input:focus { outline: none; border-color: #6366f1; }
+    .login-box button { width: 100%; padding: 12px; background: #6366f1; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .login-box button:hover { background: #4f46e5; }
+    .login-error { color: #ef4444; font-size: 13px; margin-top: 8px; display: none; }
+
+    /* 统计卡片 */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); text-align: center; }
+    .stat-card .num { font-size: 32px; font-weight: 800; color: #6366f1; }
+    .stat-card .label { font-size: 13px; color: #64748b; margin-top: 4px; }
+
+    /* 表格 */
+    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+    .table-wrap { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; padding: 12px 16px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; font-weight: 600; color: #64748b; font-size: 12px; text-transform: uppercase; }
+    td { padding: 12px 16px; border-bottom: 1px solid #f1f5f9; }
+    tr:hover td { background: #f8fafc; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 50px; font-size: 12px; font-weight: 600; background: #eef2ff; color: #6366f1; }
+    .vote-nums { font-size: 12px; color: #64748b; }
+    .delete-btn { background: none; border: 1px solid #fecaca; color: #ef4444; padding: 4px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+    .delete-btn:hover { background: #fef2f2; }
+
+    /* 密码修改 */
+    .pwd-section { margin-top: 24px; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .pwd-section h3 { font-size: 16px; margin-bottom: 12px; }
+    .pwd-row { display: flex; gap: 10px; }
+    .pwd-row input { flex: 1; padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    .pwd-row input:focus { outline: none; border-color: #6366f1; }
+    .pwd-row button { padding: 10px 20px; background: #6366f1; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; white-space: nowrap; }
+    .pwd-row button:hover { background: #4f46e5; }
+    .pwd-msg { font-size: 13px; margin-top: 8px; }
+
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #1e293b; color: #fff; padding: 10px 24px; border-radius: 50px; font-size: 14px; z-index: 100; transition: transform 0.3s; }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 700px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <!-- 登录界面 -->
+  <div id="loginPage" class="login-box">
+    <h2>🔐 管理后台</h2>
+    <p>点子王 · 管理系统</p>
+    <input type="text" id="loginUsername" placeholder="管理员账号" autocomplete="off">
+    <input type="password" id="loginPassword" placeholder="管理员密码">
+    <p class="login-error" id="loginError">账号或密码错误</p>
+    <button id="loginBtn">登 录</button>
+  </div>
+
+  <!-- 主界面（登录后显示） -->
+  <div id="mainPage" style="display:none">
+    <div class="header">
+      <h1>🎛️ 点子王 · 管理后台</h1>
+      <button class="logout-btn" id="logoutBtn">退出登录</button>
+    </div>
+    <div class="container">
+      <div class="stats" id="statsRow"></div>
+      <h2 class="section-title">📋 创意列表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>标题</th>
+              <th>作者</th>
+              <th>分类</th>
+              <th>投票</th>
+              <th>留言</th>
+              <th>时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="ideasTable"></tbody>
+        </table>
+      </div>
+      <div class="pwd-section">
+        <h3>🔑 修改密码</h3>
+        <div class="pwd-row">
+          <input type="password" id="newPassword" placeholder="输入新密码（至少6位）">
+          <button id="changePwdBtn">修改密码</button>
+        </div>
+        <p class="pwd-msg" id="pwdMsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+(function() {
+  var token = localStorage.getItem('admin_token') || '';
+  var CATEGORIES = {
+    hotel:'\u{1F3E8} \u9152\u5E97\u6C11\u5BBF', food:'\u{1F37D}\u{FE0F} \u9910\u996E\u7F8E\u98DF',
+    beauty:'\u{1F487} \u7F8E\u5BB9\u7F8E\u53D1', fashion:'\u{1F457} \u670D\u9970\u7A7F\u642D',
+    travel:'\u{2708}\u{FE0F} \u51FA\u884C\u4EA4\u901A', education:'\u{1F4DA} \u6559\u80B2\u57F9\u8BAD',
+    health:'\u{1F3E5} \u533B\u7597\u5065\u5EB7', home:'\u{1F3E0} \u5BB6\u5C45\u751F\u6D3B',
+    sports:'\u{1F3C3} \u8FD0\u52A8\u5065\u8EAB', pets:'\u{1F43E} \u5BA0\u7269\u840C\u5BA0',
+    tech:'\u{1F4F1} \u79D1\u6280\u6570\u7801', entertainment:'\u{1F3AE} \u5A31\u4E50\u4F11\u95F2',
+    wedding:'\u{1F48D} \u5A5A\u5E86\u6444\u5F71', finance:'\u{1F4B0} \u91D1\u878D\u7406\u8D22',
+    green:'\u{1F30D} \u5176\u5B83'
+  };
+
+  function api(path, opts) { return fetch(path, opts).then(function(r) { return r.json(); }); }
+  function authHeaders() { return { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }; }
+
+  var toastTimer;
+  function toast(msg) {
+    var t = document.querySelector('.toast');
+    if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2500);
+  }
+
+  function fmt(ts) { return new Date(ts).toLocaleString('zh-CN'); }
+
+  // 登录检查
+  function checkLogin() {
+    if (!token) { showLogin(); return; }
+    api('/api/admin/check', { headers: authHeaders() }).then(function(d) {
+      if (d.valid) showMain(); else { token = ''; localStorage.removeItem('admin_token'); showLogin(); }
+    }).catch(function() { showLogin(); });
+  }
+
+  function showLogin() {
+    document.getElementById('loginPage').style.display = 'block';
+    document.getElementById('mainPage').style.display = 'none';
+  }
+
+  function showMain() {
+    document.getElementById('loginPage').style.display = 'none';
+    document.getElementById('mainPage').style.display = 'block';
+    loadDashboard();
+  }
+
+  // 登录
+  document.getElementById('loginBtn').addEventListener('click', function() {
+    var u = document.getElementById('loginUsername').value.trim();
+    var p = document.getElementById('loginPassword').value;
+    if (!u || !p) return;
+    api('/api/admin/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({username:u, password:p}) })
+      .then(function(d) {
+        if (d.error) { document.getElementById('loginError').style.display = 'block'; return; }
+        token = d.token;
+        localStorage.setItem('admin_token', token);
+        showMain();
+      });
+  });
+
+  document.getElementById('loginPassword').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') document.getElementById('loginBtn').click();
+  });
+
+  // 退出
+  document.getElementById('logoutBtn').addEventListener('click', function() {
+    token = ''; localStorage.removeItem('admin_token'); showLogin();
+  });
+
+  // 加载数据
+  function loadDashboard() {
+    // 统计
+    api('/api/admin/stats', { headers: authHeaders() }).then(function(s) {
+      document.getElementById('statsRow').innerHTML =
+        '<div class="stat-card"><div class="num">' + (s.totalIdeas||0) + '</div><div class="label">创意总数</div></div>' +
+        '<div class="stat-card"><div class="num">' + (s.totalVotes||0) + '</div><div class="label">总投票数</div></div>' +
+        '<div class="stat-card"><div class="num">' + (s.totalComments||0) + '</div><div class="label">总留言数</div></div>' +
+        '<div class="stat-card"><div class="num">' + (s.categories||0) + '</div><div class="label">涉及行业</div></div>';
+    });
+
+    // 创意列表
+    api('/api/ideas', { headers: authHeaders() }).then(function(ideas) {
+      var tbody = document.getElementById('ideasTable');
+      if (!ideas.length) { tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#94a3b8;padding:40px">暂无创意</td></tr>'; return; }
+      tbody.innerHTML = ideas.map(function(i) {
+        return '<tr>' +
+          '<td><strong>' + escapeHTML(i.title) + '</strong></td>' +
+          '<td>' + escapeHTML(i.author||'') + '</td>' +
+          '<td><span class="badge">' + escapeHTML(CATEGORIES[i.category]||i.category) + '</span></td>' +
+          '<td class="vote-nums">\u{1F44D}' + (i.votes.support||0) + ' \u{1F44E}' + (i.votes.oppose||0) + ' \u{1F610}' + (i.votes.neutral||0) + '</td>' +
+          '<td>' + (i.comments||[]).length + '</td>' +
+          '<td style="font-size:12px;color:#94a3b8">' + fmt(i.createdAt) + '</td>' +
+          '<td><button class="delete-btn" data-id="' + i.id + '">删除</button></td>' +
+        '</tr>';
+      }).join('');
+
+      // 删除按钮
+      tbody.querySelectorAll('.delete-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          if (!confirm('\u786E\u5B9A\u8981\u5220\u9664\u8FD9\u6761\u521B\u610F\u5417\uFF1F\u6B64\u64CD\u4F5C\u4E0D\u53EF\u64A4\u9500\u3002')) return;
+          api('/api/ideas/' + btn.dataset.id, { method: 'DELETE', headers: authHeaders() })
+            .then(function(d) { if (d.error) toast(d.error); else { toast('\u5220\u9664\u6210\u529F'); loadDashboard(); } });
+        });
+      });
+    });
+  }
+
+  // 修改密码
+  document.getElementById('changePwdBtn').addEventListener('click', function() {
+    var np = document.getElementById('newPassword').value;
+    if (!np || np.length < 6) { document.getElementById('pwdMsg').textContent = '\u5BC6\u7801\u81F3\u5C116\u4E2A\u5B57\u7B26'; document.getElementById('pwdMsg').style.color = '#ef4444'; return; }
+    api('/api/admin/password', { method: 'PUT', headers: authHeaders(), body: JSON.stringify({newPassword:np}) })
+      .then(function(d) {
+        if (d.error) { document.getElementById('pwdMsg').textContent = d.error; document.getElementById('pwdMsg').style.color = '#ef4444'; return; }
+        document.getElementById('pwdMsg').textContent = '\u5BC6\u7801\u4FEE\u6539\u6210\u529F\uFF0C\u8BF7\u91CD\u65B0\u767B\u5F55';
+        document.getElementById('pwdMsg').style.color = '#10b981';
+        document.getElementById('newPassword').value = '';
+      });
+  });
+
+  function escapeHTML(s) { var d = document.createElement('div'); d.textContent = s||''; return d.innerHTML; }
+
+  checkLogin();
+})();
+  </script>
+</body>
+</html>
