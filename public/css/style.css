@@ -1,4 +1,4 @@
-﻿/* ===== 亿点创意 - 样式表 ===== */
+/* ===== 亿点创意 - 样式表 ===== */
 :root {
   --primary: #6366f1;
   --primary-light: #818cf8;
@@ -384,4 +384,10 @@ a { text-decoration: none; color: inherit; }
   .cat-card-label { font-size: 11px; }
   .search-bar .search-input { font-size: 14px; padding: 12px 0 12px 16px; }
   .search-btn { padding: 12px 18px; font-size: 18px; }
+}
+/* 已投票按钮禁用样式 */
+.vote-btn[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
 }

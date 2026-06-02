@@ -1,1 +1,12 @@
-﻿{"name":"yidian-creative","version":"2.0.0","description":"点子王 - 公共创意分享平台","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=14.0.0"}}
+﻿{
+    "name":  "yidian-creative",
+    "version":  "3.0.0",
+    "description":  "点子王 - 公共创意分享平台（HTTPS + 付费会员 + 管理后台）",
+    "main":  "server.js",
+    "scripts":  {
+                    "start":  "node server.js"
+                },
+    "engines":  {
+                    "node":  "\u003e=14.0.0"
+                }
+}
