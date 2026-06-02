@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会员方案 - 点子王</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.pricing-hero{text-align:center;padding:60px 20px 40px;background:linear-gradient(180deg,#eef2ff 0%,#f8fafc 100%)}
+.pricing-hero h1{font-size:36px;font-weight:800;margin-bottom:8px}
+.pricing-hero p{color:#64748b;font-size:16px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:40px auto;padding:0 20px}
+.plan-card{background:#fff;border-radius:16px;padding:32px;border:2px solid #e2e8f0;text-align:center;transition:.3s;position:relative}
+.plan-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.1)}
+.plan-card.popular{border-color:#6366f1;box-shadow:0 0 0 4px rgba(99,102,241,.1)}
+.plan-card.popular:before{content:"🔥 最受欢迎";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#6366f1;color:#fff;padding:4px 20px;border-radius:50px;font-size:12px;font-weight:600}
+.plan-name{font-size:20px;font-weight:700;margin-bottom:4px}
+.plan-price{font-size:42px;font-weight:800;color:#6366f1;margin:16px 0}
+.plan-price .unit{font-size:18px;font-weight:500}
+.plan-price .period{font-size:14px;color:#64748b;font-weight:400}
+.plan-features{list-style:none;padding:0;margin:24px 0;text-align:left}
+.plan-features li{padding:8px 0;font-size:14px;color:#475569;display:flex;align-items:center;gap:8px}
+.plan-features li:before{content:"✅";flex-shrink:0}
+.btn-buy{display:block;width:100%;padding:14px;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;border:none;transition:.2s;font-family:inherit}
+.btn-buy.primary{background:#6366f1;color:#fff}
+.btn-buy.primary:hover{background:#4f46e5}
+.btn-buy.outline{background:#fff;color:#6366f1;border:2px solid #6366f1}
+.btn-buy.outline:hover{background:#eef2ff}
+
+.faq{max-width:700px;margin:60px auto;padding:0 20px}
+.faq h2{text-align:center;font-size:24px;margin-bottom:32px}
+.faq-item{margin-bottom:20px}
+.faq-item h4{font-size:16px;margin-bottom:6px;color:#1e293b}
+.faq-item p{font-size:14px;color:#64748b;line-height:1.8}
+.back-link{text-align:center;padding:40px}
+.back-link a{color:#6366f1;font-weight:600;font-size:15px}
+
+/* 支付弹窗 */
+.pay-modal{display:none;position:fixed;inset:0;z-index:300;background:rgba(15,23,42,.5);align-items:center;justify-content:center}
+.pay-modal.show{display:flex}
+.pay-box{background:#fff;border-radius:16px;padding:36px;max-width:420px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.pay-box h3{font-size:20px;margin-bottom:16px}
+.pay-box .amount{font-size:36px;font-weight:800;color:#6366f1;margin:16px 0 8px}
+.pay-box .tier-name{font-size:16px;font-weight:600;color:#1e293b}
+.pay-methods{display:flex;gap:12px;justify-content:center;margin:24px 0}
+.pay-method{flex:1;padding:16px;border:2px solid #e2e8f0;border-radius:12px;cursor:pointer;font-size:14px;font-weight:600;transition:.2s}
+.pay-method:hover,.pay-method.selected{border-color:#6366f1;background:#eef2ff}
+.pay-method .icon{font-size:32px;display:block;margin-bottom:6px}
+.pay-info{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px;font-size:13px;color:#92400e;margin:20px 0;line-height:1.7}
+.btn-close{display:inline-block;margin-top:8px;color:#64748b;cursor:pointer;font-size:14px}
+
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a href="/" class="logo"><span class="logo-icon">💡</span><span class="logo-text">点子王</span></a>
+    <nav class="nav"><a href="/" class="nav-link">首页</a><a href="pricing.html" class="nav-link nav-cta">升级会员</a></nav>
+  </div>
+</header>
+
+<section class="pricing-hero">
+  <h1>🚀 选择适合你的方案</h1>
+  <p>解锁更多创意发布和高级功能</p>
+</section>
+
+<div class="plans">
+  <!-- 免费版 -->
+  <div class="plan-card">
+    <div class="plan-name">🆓 免费版</div>
+    <div class="plan-price"><span class="unit">¥</span>0<span class="period">/月</span></div>
+    <ul class="plan-features">
+      <li>浏览所有创意</li>
+      <li>参与投票互动</li>
+      <li>基础搜索功能</li>
+      <li>最多发布 5 条创意</li>
+      <li>最多 20 条留言</li>
+    </ul>
+    <button class="btn-buy outline" onclick="window.location.href='/'">当前方案</button>
+  </div>
+
+  <!-- Pro版 -->
+  <div class="plan-card popular">
+    <div class="plan-name">⭐ Pro会员</div>
+    <div class="plan-price"><span class="unit">¥</span>29.9<span class="period">/月</span></div>
+    <ul class="plan-features">
+      <li>所有免费功能</li>
+      <li>高级搜索筛选</li>
+      <li>创意优先展示</li>
+      <li>数据导出功能</li>
+      <li>自定义专属昵称</li>
+      <li>最多发布 50 条创意</li>
+      <li>最多 200 条留言</li>
+    </ul>
+    <button class="btn-buy primary" onclick="openPay('pro')">立即升级</button>
+  </div>
+
+  <!-- 企业版 -->
+  <div class="plan-card">
+    <div class="plan-name">🏢 企业版</div>
+    <div class="plan-price"><span class="unit">¥</span>99.9<span class="period">/月</span></div>
+    <ul class="plan-features">
+      <li>所有Pro功能</li>
+      <li>无限发布创意</li>
+      <li>无限留言互动</li>
+      <li>API 数据接入</li>
+      <li>品牌定制展示</li>
+      <li>专属客服支持</li>
+      <li>团队协作功能</li>
+    </ul>
+    <button class="btn-buy primary" onclick="openPay('enterprise')">立即升级</button>
+  </div>
+</div>
+
+<div class="faq">
+  <h2>❓ 常见问题</h2>
+  <div class="faq-item"><h4>如何支付？</h4><p>目前支持支付宝、微信支付和国际信用卡（Stripe）。支付成功后立即开通会员权益。</p></div>
+  <div class="faq-item"><h4>可以随时取消吗？</h4><p>可以。会员到期后自动恢复为免费版，已发布的内容不会丢失。</p></div>
+  <div class="faq-item"><h4>企业版有优惠吗？</h4><p>年付可享8折优惠。如需定制方案，请联系管理员。</p></div>
+  <div class="faq-item"><h4>数据安全吗？</h4><p>所有数据通过 HTTPS 加密传输，采用行业标准安全防护措施。</p></div>
+</div>
+
+<div class="back-link"><a href="/">← 返回首页</a></div>
+
+<footer class="footer"><p>© 2026 点子王 — 人人都是创造者</p></footer>
+
+<!-- 支付弹窗 -->
+<div class="pay-modal" id="payModal">
+<div class="pay-box">
+  <h3>💳 确认支付</h3>
+  <div class="tier-name" id="payTierName"></div>
+  <div class="amount" id="payAmount"></div>
+  <div class="pay-methods">
+    <div class="pay-method selected" data-method="alipay"><span class="icon">💙</span>支付宝</div>
+    <div class="pay-method" data-method="wechat"><span class="icon">💚</span>微信支付</div>
+    <div class="pay-method" data-method="stripe"><span class="icon">💳</span>信用卡</div>
+  </div>
+  <div class="pay-info" id="payInfo">
+    💡 支付功能即将上线！<br>当前为演示模式，订单已创建，管理员可在后台查看。
+  </div>
+  <button class="btn-buy primary" id="confirmPay">确认并创建订单</button>
+  <div class="btn-close" onclick="document.getElementById('payModal').classList.remove('show')">取消</div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var selectedTier = '';
+var selectedMethod = 'alipay';
+
+function openPay(tier){
+  selectedTier = tier;
+  var prices = {pro:'29.9',enterprise:'99.9'};
+  var names = {pro:'Pro会员',enterprise:'企业版'};
+  document.getElementById('payTierName').textContent = names[tier];
+  document.getElementById('payAmount').innerHTML = '<span class="unit">¥</span>'+prices[tier]+'<span class="period">/月</span>';
+  document.getElementById('payModal').classList.add('show');
+}
+
+document.querySelectorAll('.pay-method').forEach(function(m){
+  m.addEventListener('click',function(){
+    document.querySelectorAll('.pay-method').forEach(function(x){x.classList.remove('selected')});
+    this.classList.add('selected');
+    selectedMethod = this.dataset.method;
+  });
+});
+
+document.getElementById('confirmPay').addEventListener('click',function(){
+  fetch('/api/payment',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({tier:selectedTier})
+  }).then(function(r){return r.json()}).then(function(d){
+    if(d.error){showToast(d.error);return}
+    showToast('✅ 订单已创建：' + d.orderId);
+    document.getElementById('payInfo').innerHTML = '✅ 订单 <strong>'+d.orderId+'</strong> 已创建！<br>支付金额：¥'+d.amount+'<br>支付方式：'+selectedMethod+'<br><br>📌 支付功能接入后，这里将展示支付二维码。';
+    setTimeout(function(){document.getElementById('payModal').classList.remove('show')},3000);
+  }).catch(function(){showToast('创建订单失败')});
+});
+
+document.getElementById('payModal').addEventListener('click',function(e){
+  if(e.target===this) this.classList.remove('show');
+});
+
+function showToast(msg){
+  var t = document.getElementById('toast') || document.querySelector('.toast');
+  if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},3000);
+}
+</script>
+</body>
+</html>

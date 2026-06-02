@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dianziwang
+    env: node
+    buildCommand: ""
+    startCommand: node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DOMAIN
+        value: dianziwang.onrender.com
+      - key: PORT
+        value: "10000"
